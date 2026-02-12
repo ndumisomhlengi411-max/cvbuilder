@@ -1,0 +1,141 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { FileText, Sparkles, Download, ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
+const steps = [
+  { icon: FileText, title: "Enter Your Details", description: "Fill in your experience, education, and skills" },
+  { icon: Sparkles, title: "AI Enhances It", description: "Our AI polishes your content into professional prose" },
+  { icon: Download, title: "Download & Share", description: "Export as PDF or copy text in your favorite style" },
+];
+
+const Index = () => {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Hero */}
+      <header className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10" />
+        <nav className="relative container mx-auto flex items-center justify-between py-6 px-4">
+          <span className="text-2xl font-bold text-foreground" style={{ fontFamily: "'Playfair Display', serif" }}>
+            ResumeAI
+          </span>
+          <Button onClick={() => navigate("/builder")} size="sm">
+            Get Started
+          </Button>
+        </nav>
+
+        <div className="relative container mx-auto px-4 pt-16 pb-24 text-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground leading-tight max-w-4xl mx-auto"
+          >
+            Build a Resume That{" "}
+            <span className="text-primary">Lands Interviews</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto"
+          >
+            Enter your details and let AI craft a polished, professional resume in seconds.
+            Choose from multiple styles and download instantly.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-10"
+          >
+            <Button size="lg" className="text-lg px-8 py-6 gap-2" onClick={() => navigate("/builder")}>
+              Start Building <ArrowRight className="w-5 h-5" />
+            </Button>
+          </motion.div>
+        </div>
+      </header>
+
+      {/* How it works */}
+      <section className="container mx-auto px-4 py-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-16">
+          How It Works
+        </h2>
+        <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          {steps.map((step, i) => (
+            <motion.div
+              key={step.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.15 }}
+              className="flex flex-col items-center text-center p-8 rounded-2xl bg-card border border-border shadow-sm"
+            >
+              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
+                <step.icon className="w-7 h-7 text-primary" />
+              </div>
+              <div className="text-sm font-semibold text-primary mb-2">Step {i + 1}</div>
+              <h3 className="text-xl font-bold text-foreground mb-2" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                {step.title}
+              </h3>
+              <p className="text-muted-foreground text-sm">{step.description}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Style previews */}
+      <section className="container mx-auto px-4 py-20">
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-4">
+          Three Professional Styles
+        </h2>
+        <p className="text-center text-muted-foreground mb-16 max-w-xl mx-auto">
+          Choose the look that fits your industry and personality.
+        </p>
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {[
+            { name: "Corporate", desc: "Traditional & formal", color: "from-blue-600/20 to-blue-800/20" },
+            { name: "Creative", desc: "Modern with bold accents", color: "from-purple-500/20 to-pink-500/20" },
+            { name: "Student", desc: "Clean & minimal", color: "from-emerald-500/20 to-teal-500/20" },
+          ].map((style, i) => (
+            <motion.div
+              key={style.name}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="group cursor-pointer"
+              onClick={() => navigate("/builder")}
+            >
+              <div className={`h-64 rounded-2xl bg-gradient-to-br ${style.color} border border-border flex items-center justify-center transition-transform group-hover:scale-[1.02]`}>
+                <div className="bg-card/80 backdrop-blur-sm rounded-lg p-6 w-4/5 shadow-sm">
+                  <div className="h-3 w-20 bg-foreground/20 rounded mb-3" />
+                  <div className="h-2 w-full bg-foreground/10 rounded mb-2" />
+                  <div className="h-2 w-3/4 bg-foreground/10 rounded mb-2" />
+                  <div className="h-2 w-5/6 bg-foreground/10 rounded" />
+                </div>
+              </div>
+              <h3 className="mt-4 text-lg font-bold text-foreground text-center" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                {style.name}
+              </h3>
+              <p className="text-sm text-muted-foreground text-center">{style.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border py-8">
+        <p className="text-center text-sm text-muted-foreground">
+          Built with AI • No account required • Your data stays in your browser
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+export default Index;
